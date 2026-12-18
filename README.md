@@ -1,229 +1,62 @@
-# CoolCode browser tool template
+# Camera Cabinet
 
-A starting point for independent tools at `coolcode.ca/<repo>/`: a working local-text
-example, responsive UI, Python standard-library build, Node tests, PR checks and Pages
-publication. No npm install is needed.
+[Find film for an instant camera](https://coolcode.ca/cameracabinet/) · By Jeffrey Dyer
 
-## Using the example
+Read the marking on an instant camera before buying supplies. Search by model name or number, select a film you already have to see compatible cameras, or put two models side by side. Print the results and a used-camera buying checklist on one sheet.
 
 <!-- coolcode:guide -->
-The page opens with four city names and three cleaned lines. Edit the repeated Halifax entry to see the result change, or replace the example with your own list.
+The Polaroid Sun 660 draws power from its film pack and the instax mini 12 takes two AA alkaline batteries. At $24 for eight shots with one missed, each of the seven photos you keep costs $3.43.
 <!-- /coolcode:guide -->
 
-For a real tool, replace this paragraph with one or two plain-text sentences
-about an example, a limit or how to interpret the results. Keep the source,
-coverage, refresh behaviour and a worked example in this README as appropriate.
-When updating a tool, revise any details its behaviour has changed and keep the
-homepage's shorter data-source sentence in `tool.json` accurate.
-The hub imports the marked note into the catalogue README.
+## How to use it
 
-## One-time template setup
+1. Match the whole name, including any number or suffix. Results include aliases and ignore spaces, punctuation and capitalization. The first match is a suggestion. Verify the model on the camera.
+2. Check the required film, power source and manufacturer links. The film filter lists direct fits, including alternatives such as SX-70 film on a [Polaroid I-2](https://coolcode.ca/cameracabinet/#i-2). Set the I-2 film type before loading. A modified camera can have different requirements.
+3. In **Cost per keeper**, choose a second model and enter your own single-cartridge prices in CAD. For cameras accepting multiple films, select the actual stock. Changing a model or stock restores example values for that side.
+4. Inspect the printed comparison with the seller. The links in the tool include only model IDs. For example, [compare a mini 99 with an SQ6](https://coolcode.ca/cameracabinet/#mini-99/sq-6). A link opens the standard example for those cameras. Use print or save as PDF to keep a particular set of prices.
 
-Enable **Settings → General → Template repository** here. This repository does not
-need Pages enabled: its workflow builds/tests but intentionally skips deployment.
-New copies also skip deployment until `scripts/init.py` sets the tool ID to match
-their repository name. This lets you create the repo before configuring Pages.
+The comparison uses an illustrative price per cartridge. Divide that price by the number of sheets for the cost per shot, or by sheets minus missed shots for the cost per kept photo. A missed shot uses film. If you keep no prints, the per-keeper cost is undefined. The difference is calculated before rounding to cents and may differ by a cent from subtracting the displayed values. The tool excludes the camera, power and other expenses. Prices can range from $0 to $99,999.99 with cent precision. Set the price to zero for a free cartridge.
 
-## Start a new tool
+## Sources and limits
 
-1. Select **Use this template → Create a new repository**, choose owner `jsdyer`,
-   a unique lowercase name such as `my-tool`, and public visibility.
-2. Clone the new repository. Use Python 3.12+ and Node 24+.
-3. Set the identity, using a slug that matches the repository name:
+The manually reviewed index on December 18, 2026 covers 36 model entries across seven instant film formats. These are selected examples of unmodified cameras. No stock, seller, resale value or current price data is included. The date identifies our review of the linked sources. A rebuild alone does not change it. No scheduled import, key or external camera service is needed.
 
-```sh
-python3 scripts/init.py my-tool --title "My Tool" --description "Describe what this tool does." --theme clay
-```
+- [Polaroid film compatibility](https://support.polaroid.com/hc/en-us/articles/115012394347-What-film-do-I-use-with-Polaroid-cameras), [600 family](https://support.polaroid.com/hc/en-us/articles/115012463128-Polaroid-600-series-cameras), [SX-70 family](https://support.polaroid.com/hc/en-us/articles/115012463268-Polaroid-SX-70-series-cameras) and [discontinued formats](https://support.polaroid.com/hc/en-us/articles/115012563988-Unsupported-Polaroid-cameras-and-film-formats). Original SX-70 cameras need an appropriate neutral density filter to use faster 600 film, so that combination is excluded from direct fits.
+- [Polaroid image dimensions](https://support.polaroid.com/hc/en-us/articles/115012363647-What-are-Polaroid-photo-dimensions) and [eight-shot cartridges](https://support.polaroid.com/hc/en-us/articles/115012554988-Why-are-there-only-8-photos-in-a-Polaroid-film-pack). The counter on an older ten-shot body can show two when the pack is empty. A Go twin pack contains two cartridges.
+- [Fujifilm Canada film guide](https://www.fujifilm.com/ca/en/consumer/instax/film), [mini 12 specifications](https://www.instax.com/mini_12/en/spec/) and the model-specific manufacturer pages and manuals linked in [the index](web/catalogue.mjs). Look for the film, photo picture size and power supply entries on the specification pages. Where practical, PDF links point directly to the manual page.
+- The illustration compares the image areas of standard rectangular prints in millimetres rounded to the nearest millimetre. The borders are decorative. Round-frame and other special-edition openings can differ. The seascape and camera are original illustrations.
 
-Choose a starting palette that suits the subject and varies the look of neighbouring tools.
-`clay` uses warm terracotta, `orchid` uses lavender, `cobalt` pairs blue with gold,
-and `lagoon` pairs deep teal with coral. Clay, orchid and the original `forest` adapt to
-dark mode. Cobalt and lagoon stay dark. Omitting `--theme` preserves the current choice.
-You can also edit `data-theme` directly on the HTML element. Replace the example layout
-and customize the palette in `web/style.css`. Check populated results, labels, focus and
-print output. Give each chart a text equivalent and distinguish series beyond colour.
+The model search, calculator and checklist use tab memory only. Supplies and prices are never submitted to the manufacturer, saved as preferences, or included in the site's visit count. The site-wide CoolCode search is separate. Links to external guides open the publisher's site.
 
-Review the category, tags and icon in `tool.json`. `access: "browser"` tells the main
-catalogue that the tool works immediately without installation. `--owner` supports a different
-GitHub owner, but only projects owned by `jsdyer` inherit the CoolCode domain.
+## Expand or customize
 
-4. Replace the example in `web/` and its tests. Open the real tool at a phone width. Can a
-   first-time visitor tell what is shown and try the main action? On a map, put the
-   selected place, meaning of the markers and observation date beside the map. On a
-   calculator, a labelled editable example can show the inputs and their result together.
-   If the tool needs the visitor’s own file or a live lookup, identify the input and what
-   they will get before asking for it. Update the privacy explanation, source attribution
-   and README for the finished tool. Keep the commitments link near the introduction on
-   the main page and each common-use page. Publish source and date details beside
-   data-backed results. Label external lookups and explain which inputs they send.
-5. Test and preview:
+Edit [web/catalogue.mjs](web/catalogue.mjs) directly. For a new model, first add a unique manufacturer source under **sources** with a short label and HTTPS URL. Add a camera under **cameras** with a permanent, lowercase hyphenated ID. Include the brand, model, optional aliases, battery text, one or more directly compatible film keys in preferred order, a practical tip and the relevant reference keys. For example, the mini 12 uses the shared mini defaults and its own source.
 
-```sh
+~~~js
+{ ...fuji, id: "mini-12", name: "instax mini 12", refs: ["mini12"] }
+~~~
+
+A new film under **films** needs a name, image size as width and height in millimetres, shots per cartridge, an editable example price in CAD and evidence keys. The search, selectors, count, cost and comparison chart read these values directly. Keep existing IDs stable so shared links keep working. Change the default camera IDs or example missed count under **settings**. Update **settings.reviewed** after checking all manufacturer links and specifications, then update the coverage statement and guide above if needed. Check example shortcuts in [web/index.html](web/index.html) if a model is removed.
+
+## Test, preview and publish
+
+The site builds offline with standard Python and browser JavaScript. Playwright is used only by the browser checks. From the repository root, use Python 3.12 and Node 24.
+
+~~~sh
 node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -v
 python3 scripts/build.py
 python3 -m http.server 8000 --directory dist
-```
+~~~
 
-Open `http://localhost:8000/`. The example trims lines, skips blanks and removes exact
-duplicates, preserving first-seen order and capitalization. It processes the text in tab memory. Update that explanation if your app behaves differently.
+Open [the local preview](http://localhost:8000/). To check the project subpath and responsive behaviour, run the following inside a Python virtual environment.
 
-CI also tests the browser flow and mobile layout at a project subpath. Replace the
-sample assertions in `tests/browser_smoke.py` when implementing your own UI. To run
-that check locally (optional for ordinary preview):
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
+~~~sh
 python3 -m pip install -r tests/browser-requirements.txt
-python3 -m playwright install --with-deps chromium
+python3 -m playwright install chromium
 python3 tests/browser_smoke.py
-```
+~~~
 
-Playwright is a test-only dependency; the app and its static build do not use it.
+You can point CAMERA_CHROMIUM at an installed Chromium executable. Local previews may lack the shared navigation and aggregate visitor script served by the CoolCode hub. The build retains the shared navigation pass and app search metadata. Source data and controls do not depend on that script.
 
-## Expand or customize
-
-Every implemented tool should replace this section with its actual configuration
-path and a working example. A small `config.json` can hold default entities,
-query presets, source choices and request limits. Those defaults should be useful
-starting points, while visitors can enter other valid inputs whenever the source
-supports them. Keep provider limits explicit and separate from the starter list.
-
-Derive counts, filters and item validation from the current data. Do not require
-exactly the initial number of items. Add a test that expands the configuration,
-and keep historical captures readable when their coverage differs from today's
-watchlist. Display the selected capture date accurately.
-
-Document which changes need only a normal code push and which also need a data
-refresh. Include the refresh command or exact GitHub workflow and input, followed
-by the publication step. A successful code build need not mean a new collection
-has been fetched. The starter itself has no external collection or refresh.
-
-## Navigation on public pages
-
-Every public page that can be opened directly should show the current tool
-home link and the CoolCode search box. This includes results, records, maps,
-guides and source notes. Keep ordinary HTML links usable without JavaScript.
-
-Run all page generators before `finish_navigation(stage)`. For initialized
-CoolCode projects this adds the finder alone where neither shared bundle
-already supplies it. It leaves visit counting unchanged. Redirects and HTML
-fragments are skipped. Mark isolated inputs, embed-only documents and
-standalone exports with `data-no-coolcode-layout` on the body and leave out
-shared scripts there. Shared navigation hides in frames and print. Verify
-one nested URL on the published site, including keyboard use and mobile width.
-
-## Publish and register
-
-When the actual tool is ready, in the **new tool repository** set **Settings → Pages → Build and deployment →
-Source → GitHub Actions**. Push to `main`, or manually run **Browser tool · Check and
-publish** after enabling Pages. If the initial deployment ran before Pages was enabled,
-enable it and rerun. PRs only check/build and provide a downloadable preview artifact.
-
-Keep `{{VISIT_COUNTER}}` in the page head and `{{ISSUE_LINK}}` in the footer when replacing the starter UI. The build enables these for initialized CoolCode repositories. The shared counter records aggregate opens on coolcode.ca by public tool ID. Toolbox inputs and URL parameters are excluded. The issue link opens a reporting form with the tool already selected.
-
-Keep app-owned asset paths and module imports relative. Check `https://coolcode.ca/my-tool/`.
-Do not add a CNAME or set `coolcode.ca` as this project's custom domain; the account
-site supplies it. Only successful `main` builds deploy.
-
-After verifying the app, copy the reviewed object from `tool.json` into `data/tools.json`
-in [the main site](https://github.com/jsdyer/jsdyer.github.io). Each tool still builds
-independently. The hub generates the visitor Worker ID list, watchdog targets and sitemap; deploy and verify the affected services before considering the release complete. Update the hub record when listing metadata changes; the hub is the
-authority for discovery. Every change must follow the [mandatory lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md). App-only changes may leave integrations unchanged, but this must be checked; documentation, source fields, schedules and registration changes also require the hub update.
-
-The main site separates **Use in your browser** from **Install yourself**. An app
-that asks for a file is still a browser tool. Standalone Linux packages should start
-in their own repositories with their own build/release workflow, rather than copying
-this browser-only scaffold. Their hub record uses `access: "install"`, links to an
-installation guide, and includes `requirements`.
-
-## Files
-
-| Path | Purpose |
-| --- | --- |
-| `tool.json` | Page metadata and a ready-to-copy catalogue record |
-| `web/` | HTML, responsive CSS, DOM interactions and separate model logic |
-| `scripts/build.py` | Escape metadata and build `web/` into `dist/` |
-| `scripts/init.py` | Set a new project's identity |
-| `scripts/add_schedule_guard.py` | Add an opt-in guard for explicitly selected scheduled collectors |
-| `tests/` | Application and builder tests |
-| `.github/workflows/pages.yml` | Check PRs and publish successful main builds |
-| `AGENTS.md` | Instructions for future coding work |
-
-Namespace optional storage as `coolcode:<tool-id>:<key>`; CoolCode paths share a
-browser origin. Don't save pasted text/uploads by default. Document external APIs
-and send only the information needed for the selected action. Never embed secrets.
-
-Scheduled refresh is opt-in. Validate source data before deploying, display its date,
-and preserve the last good deployment on failure. Public-repository schedules can
-stop after 60 days without repository activity.
-
-When adding a collector with `on.schedule`, also keep `workflow_dispatch` available
-for the independent Linux server scheduler. Generate a separate schedule guard,
-listing every scheduled collector in the repository:
-
-```sh
-python3 scripts/add_schedule_guard.py --repository jsdyer/my-tool .github/workflows/pages.yml
-```
-
-Replace the repository and workflow paths with the real values. Review the generated
-allowlist, commit `.github/workflows/schedule-guard.yml`, and verify its first push
-run. Re-run the command with the complete list when adding, renaming or removing a
-collector. The guard runs weekly, independently of collector failures, and calls
-GitHub's enable-workflow API for those paths and itself. It restores workflows
-disabled for inactivity and preserves manually disabled workflows. It does not
-fetch data, create dummy commits or change source/check timestamps.
-
-This is an interim mitigation: GitHub does not document active-workflow renewal as
-a permanent exemption, and scheduled runs can be delayed or dropped. Register the
-collector and its freshness expectations in the independent server scheduler too.
-Document its real data check, collection and publication steps in the tool README.
-The starter has no scheduled collector and therefore ships no recurring guard job.
-
-Templates don't propagate future edits automatically. Adopt fixes explicitly and
-consider a versioned reusable workflow once several tools confirm the shared process.
-Choose and add the intended software license before distributing a new project.
-
-## Search metadata
-
-Initialize the page title with a concise task phrase, while keeping the creative
-app name in `--title`:
-
-```sh
-python3 scripts/init.py line-cleaner --title "Line Cleaner" --description "Trim lines and remove exact duplicates in your browser." --search-title "Trim Lines & Remove Duplicates"
-```
-
-The build adds static `WebApplication` JSON-LD, a free CAD offer and social metadata.
-For initialized jsdyer tools it also adds the canonical CoolCode URL. Forks and the
-uninitialized template do not claim a CoolCode canonical. Review the application
-category in `scripts/build.py` when adapting the tool; the starter is a utility.
-Do not invent ratings or reviews. Search markup does not guarantee a rich result.
-
-For a saved public dataset, pass Dataset objects to `add_search_metadata` from the
-app builder, with actual source attribution, licence, coverage and download URLs.
-Derive counts and dates from the same snapshot used by the app and show those details
-on the page. Keep source edition, retrieval and page-build time distinct. Omit an
-unknown source modification date instead of setting it to the current build time.
-Read the hub's `docs/search-discovery.md` for the release checklist.
-
-## Publish a preconfigured common-use page
-
-Choose a task that works on arrival. Give it its own HTML title, heading, short description, and a starting result a visitor can change. The starter can build reviewed pages from a repository-level `common-pages/` directory. The optional example under `examples/` cleans a duplicate city list and shows the original and cleaned values in its first HTML response.
-
-To preview the example with the starter application:
-
-```sh
-cp -r examples/common-pages common-pages
-python3 scripts/build.py
-python3 -m http.server 8000 --directory dist
-```
-
-Open `http://localhost:8000/remove-duplicate-cities/` and edit the list. New tools can use their own calculator, filters and source data in place of this example. For each published page:
-
-1. Add its directory slug, task title and description to `common-pages/manifest.json` and its HTML to `common-pages/<slug>.html`. The builder accepts one lowercase slug per page.
-2. Reference shared assets through `{{ASSET_PREFIX}}` in that HTML, retain the root tool ID and reporting placeholders, and use relative links within the tool. The builder generates that page's canonical and social metadata. The primary landing page keeps its existing search title. The root page's `<!-- common-use-links -->` marker renders links to the configured pages.
-3. Test the working preset from its actual directory. Check its static result, editable inputs, canonical, assets and stats ID. A tool that generates its own pages can perform these same checks in its custom builder.
-4. Add a matching entry to the existing tool's hub record in `data/tools.json`, for example `"use_cases": [{"title": "Remove duplicate cities from a list", "path": "remove-duplicate-cities/"}]`. Push the working app, verify the public URL, then publish its catalogue and sitemap entry.
-
-The default build publishes only the main tool. Publishing an example requires explicitly copying or authoring its definitions. Keep personal inputs and transient combinations out of common-use URLs.
+Use GitHub Actions as the Pages source. Commit source, tests and documentation, excluding dist and browser-checks. Push the tested commit to main to run the existing build and deploy workflow. A manual workflow run can republish the same source. Confirm the live model search and print comparison on desktop and mobile. Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for registration and guide changes. This curated reference has no scheduled workflow, watchdog task or freshness probe.

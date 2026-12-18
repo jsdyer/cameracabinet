@@ -1,40 +1,146 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="clay">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Find instant camera film and batteries by model · CoolCode</title>
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./camera.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <header class="top">
+    <a href="https://coolcode.ca/">← CoolCode.ca</a>
+    <nav aria-label="Camera Cabinet">
+      <a id="compare-anchor" href="#cost">Compare costs</a><a href="#buying">Buying checklist</a><a href="#notes">Sources</a>
+    </nav>
+  </header>
   <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+    <div class="mast">
+      <div>
+        <h1>{{TITLE}}</h1>
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+      <div class="illustration" aria-hidden="true"></div>
+    </div>
+    <noscript>
+      <p>Enable JavaScript for the model search and comparison. The film guides and checklist below also work without it.</p>
+    </noscript>
+    <p id="boot" role="status">Opening the camera index…</p>
+    <section id="lookup" aria-labelledby="find-heading" hidden>
+      <div class="finder">
+        <div class="head-row"><h2 id="find-heading">Find your camera</h2><span id="count" role="status"></span></div>
+        <div class="filter-row">
+          <label>Search models
+            <input type="search" id="search" placeholder="Mini 12, SX-70" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Filter by film
+            <select id="format"><option value="">All formats</option></select>
+          </label>
+        </div>
+        <label>Select the exact model
+          <select id="model" aria-describedby="choose-note"></select>
+        </label>
+        <p id="choose-note">Check the full name and model suffix on the camera.</p>
+        <div class="examples"><button id="reset">Clear filters</button><button data-pick="sx-70">SX-70</button><button data-pick="mini-12">Mini 12</button><button data-pick="wide-400">WIDE 400</button></div>
+      </div>
+      <div class="answer">
+        <div id="empty" hidden role="status">
+          <h2>No matching camera</h2>
+          <p>Try the model number alone or clear the film filter. Check the full model name before choosing a similar camera.</p>
+          <p>If you found an Image or Spectra camera, Polaroid no longer makes its film. Check the <a href="https://support.polaroid.com/hc/en-us/articles/115012563988-Unsupported-Polaroid-cameras-and-film-formats">unsupported formats list</a> before buying a camera.</p>
+        </div>
+        <div id="result" aria-live="polite" aria-atomic="true">
+          <div class="head-row"><h2 id="name"></h2><a id="model-link" href="#lookup">Model link</a></div>
+          <div class="facts">
+            <div class="spec">
+              <div class="stamp">Film to buy</div>
+              <strong id="film"></strong>
+              <p id="also" hidden></p>
+              <div class="stamp">Power</div>
+              <strong id="power"></strong>
+            </div>
+            <figure>
+              <div class="photo" id="preview" aria-hidden="true"></div>
+              <figcaption><span id="size"></span><br><span id="frames"></span></figcaption>
+            </figure>
+          </div>
+          <p id="tip"></p>
+          <div class="evidence" id="proof"></div>
+        </div>
+      </div>
+    </section>
+    <section id="cost" hidden aria-labelledby="cost-title">
+      <div class="heading">
+        <h2 id="cost-title">Cost per keeper</h2>
+        <a href="#lookup">Change first camera ↑</a>
+      </div>
+      <p>Try the example prices or enter your own in Canadian dollars. Use the price of <strong>one cartridge</strong>. For a twin pack, divide the box price by two.</p>
+      <div class="cost-grid">
+        <div class="prices" role="group" aria-label="Selected camera" id="left">
+          <div class="stamp">Your selection</div>
+          <h3 id="first"></h3>
+          <label>Film<select id="stock"></select></label>
+          <div class="price-row">
+            <label>Price ($)<input id="price" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" autocomplete="off"></label>
+            <label>Missed shots<input id="miss" type="number" inputmode="numeric" min="0" step="1" autocomplete="off"></label>
+          </div>
+          <p id="math"></p>
+          <div class="total" role="status"><strong id="keeper"></strong><span id="unit"></span></div>
+        </div>
+        <div class="prices alternative" role="group" aria-label="Other camera" id="right">
+          <label>Compare with<select id="second"></select></label>
+          <label>Film<select id="stock2"></select></label>
+          <div class="price-row">
+            <label>Price ($)<input id="price2" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" autocomplete="off"></label>
+            <label>Missed shots<input id="miss2" type="number" inputmode="numeric" min="0" step="1" autocomplete="off"></label>
+          </div>
+          <p id="math2"></p>
+          <div class="total" role="status"><strong id="keeper2"></strong><span id="unit2"></span></div>
+        </div>
+      </div>
+      <div class="comparison">
+        <div>
+          <h3 id="saving" role="status"></h3>
+          <p id="compare-power"></p>
+          <div class="evidence" id="proof2"></div>
+        </div>
+        <div class="pair">
+          <div><div class="photo" id="picture1" aria-hidden="true"></div><span id="caption1"></span></div>
+          <div><div class="photo" id="picture2" aria-hidden="true"></div><span id="caption2"></span></div>
+        </div>
+      </div>
+      <p class="small">One cartridge price divided by the number of photos kept. Missed shots are sheets you used but won’t keep. The comparison uses unrounded costs and excludes equipment and batteries. Changing the film or model resets that side’s example. The illustration compares approximate image areas at a common scale, without the borders.</p>
+      <div class="controls">
+        <button id="restore">Reset prices and misses</button><a id="pair-link" href="#cost">Link to these cameras</a><button id="print">Print buying sheet</button>
+      </div>
+      <p class="small">Links include only camera IDs. Keep a printout or PDF to preserve your prices.</p>
+    </section>
+    <section id="buying" aria-labelledby="buy-title">
+      <h2 id="buy-title">Before buying used</h2>
+      <p>Tick off each check with the seller. Reload to clear the list.</p>
+      <div class="checklist">
+        <label><input type="checkbox" autocomplete="off"><span><strong>Confirm the exact model.</strong> Compare the nameplate and the label inside an empty film door. Opening a loaded camera can spoil the film.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Ask about conversions.</strong> External power adapters and film modifications can change what fits. Check the seller’s paperwork for details.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>Check the power source.</strong> Inspect any accessible battery contacts for corrosion. For a rechargeable camera, ask to see it charge.</span></label>
+        <label><input type="checkbox" autocomplete="off"><span><strong>See a fresh print.</strong> Ask for a test shot with fresh film. Check that it ejects cleanly and develops evenly, then agree on what’s included.</span></label>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Sources &amp; coverage</h2>
+      <p id="reviewed" data-coolcode-data-date></p>
+      <p>These recommendations cover selected unmodified instant cameras. A vintage <a href="https://support.polaroid.com/hc/en-us/articles/115012463128-Polaroid-600-series-cameras">Polaroid Sun 660</a> needs battery-equipped 600 film. A <a href="https://www.instax.com/mini_12/en/spec/">Fujifilm instax mini 12</a> takes mini film and two AA alkaline batteries. Check the label on your own pack for the frame count.</p>
+      <p><a href="https://support.polaroid.com/hc/en-us/articles/115012394347-What-film-do-I-use-with-Polaroid-cameras">Polaroid film guide</a> · <a href="https://www.fujifilm.com/ca/en/consumer/instax/film">Fujifilm Canada film guide</a> · <a href="https://support.polaroid.com/hc/en-us/articles/115012563988-Unsupported-Polaroid-cameras-and-film-formats">Discontinued Polaroid formats</a></p>
+      <p>Find older manuals on <a href="https://coolcode.ca/manualshelf/">Manual Shelf</a>, record purchases in <a href="https://coolcode.ca/collectorcatalogue/">Collector Catalogue</a> or try <a href="https://coolcode.ca/photolab/">Photo Lab</a>.</p>
+      <p class="small">Your model search, prices and checklist stay in this tab. No entries are saved by the tool. Manufacturer links open external sites. CoolCode’s site search is separate from the model search.</p>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer><span>By Jeffrey Dyer</span><a href="{{SOURCE_URL}}">Source &amp; instructions</a>{{ISSUE_LINK}}</footer>
 </body>
 </html>

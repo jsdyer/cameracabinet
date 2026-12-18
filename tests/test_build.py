@@ -89,6 +89,9 @@ class BuildTests(unittest.TestCase):
             build(self.root)
 
     def test_navigation_on_nested_pages_is_independent_of_counting(self):
+        # Establish the uninitialized fixture explicitly before enabling the site.
+        self.edit(id="coolcode-tool-template", url="/coolcode-tool-template/",
+                  source="https://github.com/jsdyer/coolcode-tool-template")
         folder = self.root / "web" / "records"
         folder.mkdir()
         for name, markup in {
@@ -112,6 +115,19 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn("tool-metrics.js", text)
         self.assertIn('referrerpolicy="no-referrer"', (out / "index.html").read_text())
         self.assertNotIn("tool-finder.js", (out.parent / "index.html").read_text())
+
+    def test_issued_site_metadata(self):
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        self.assertIn('href="https://coolcode.ca/cameracabinet/"', page)
+        self.assertIn('Find instant camera film and batteries by model · CoolCode', page)
+        app = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page).group(1))["@graph"][0]
+        self.assertEqual(app["name"], "Camera Cabinet")
+        self.assertEqual(app["url"], "https://coolcode.ca/cameracabinet/")
+        self.assertEqual(page.count('/assets/tool-metrics.js'), 1)
+        self.assertIn('href="./camera.svg"', page)
+        self.assertIn('https://support.polaroid.com/', page)
+        self.assertIn('https://www.fujifilm.com/', page)
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")

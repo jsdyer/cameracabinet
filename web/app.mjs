@@ -1,40 +1,205 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import { cameras, films, settings, sources } from "./catalogue.mjs";
+import { byId, compare, matches, money, pricing, stateFromHash } from "./model.mjs";
+
+const el = id => document.getElementById(id);
+const val = id => el(id).value;
+const set = (id, value) => { el(id).textContent = value; };
+const fullName = camera => camera.brand + " " + camera.name;
+const filmName = key => films[key].name;
+const ordered = [...cameras].sort((a, b) => fullName(a).localeCompare(fullName(b), "en", {numeric:true}));
+const stock = suffix => films[val("stock" + suffix)];
+let [a, b] = stateFromHash(location.hash, cameras, settings);
+
+function populate(id, rows, chosen) {
+  const field = el(id);
+  field.replaceChildren(...rows.map(camera => new Option(fullName(camera), camera.id)));
+  field.disabled = !rows.length;
+  if (rows.includes(chosen)) field.value = chosen.id;
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
+
+function referenceLinks(id, camera, film) {
+  const field = el(id);
+  field.replaceChildren();
+  for (const key of new Set([...camera.refs, ...film.refs])) {
+    const source = sources[key];
+    const link = document.createElement("a");
+    link.href = source.url;
+    link.textContent = source.label + (/\.pdf|article_attachments/.test(source.url) ? " (PDF)" : "");
+    if (field.childElementCount) field.append(" · ");
+    field.append(link);
+  }
+  const note = document.createElement("a");
+  note.href = "#notes";
+  note.textContent = "Reviewed " + reviewed;
+  field.append(" · ", note);
+}
+
+function makePhoto(id, film, scale) {
+  const [w, h] = film.size;
+  el(id).style.setProperty("--w", (w * scale) + "px");
+  el(id).style.setProperty("--h", (h * scale) + "px");
+}
+
+function resetCosts(suffix) {
+  const film = stock(suffix);
+  el("price" + suffix).value = film.price;
+  el("miss" + suffix).max = film.shots;
+  el("miss" + suffix).value = Math.min(settings.missed, film.shots);
+}
+
+function chooseStock(camera, suffix, preferred) {
+  const select = el("stock" + suffix);
+  select.replaceChildren(...camera.compatible.map(key =>
+    new Option(filmName(key) + " · " + films[key].shots + " shots", key)));
+  if (camera.compatible.includes(preferred)) select.value = preferred;
+  select.disabled = camera.compatible.length === 1;
+  resetCosts(suffix);
+}
+
+function totals(suffix) {
+  const { shots } = stock(suffix);
+  const cost = pricing(val("price" + suffix), shots, val("miss" + suffix));
+  for (const prefix of ["price", "miss"]) {
+    const control = el(prefix + suffix);
+    control.setAttribute("aria-invalid", String(!control.validity.valid || !control.value));
+  }
+  if (!cost) {
+    set("math" + suffix, "Enter $0–99,999.99 and 0–" + shots + " whole missed shots.");
+    set("keeper" + suffix, "—");
+    set("unit" + suffix, "Check entries");
+  } else {
+    set("math" + suffix, cost.kept + " of " + shots + " kept · " + money(cost.perShot) + " per shot");
+    set("keeper" + suffix, cost.kept ? money(cost.perKept) : "—");
+    set("unit" + suffix, cost.kept ? "per keeper" : "No prints kept");
+  }
+  return cost;
+}
+
+function calculate() {
+  const comparison = compare(totals(""), totals("2"));
+  let text = "Keep at least one print on each side to compare costs.";
+  if (comparison) {
+    const model = comparison.cheaper === "a" ? a : b;
+    const label = comparison.cheaper === "a" ? "first" : "second";
+    text = comparison.cheaper
+      ? (a.id === b.id ? "The " + label + " option" : model.name) + " saves " + money(comparison.saving) + " per keeper."
+      : "These costs are within half a cent per keeper.";
+  }
+  set("saving", text);
+}
+
+function compareCards() {
+  if (!a) return;
+  for (const [id, film] of [["1", stock("")], ["2", stock("2")]]) {
+    makePhoto("picture" + id, film, 1);
+    set("caption" + id, film.name + " · " + film.size.join(" × ") + " mm");
+  }
+  el("pair-link").href = "#" + a.id + "/" + b.id;
+  set("compare-power", fullName(b) + " · " + b.power + ". " + b.tip);
+  referenceLinks("proof2", b, stock("2"));
+  calculate();
+}
+
+function showResult() {
+  el("result").hidden = !a;
+  el("empty").hidden = !!a;
+  el("cost").hidden = !a;
+  el("compare-anchor").hidden = !a;
+  if (!a) return;
+  const primary = stock("");
+  const alternatives = a.compatible.filter(key => key !== val("stock"));
+  set("name", fullName(a));
+  set("film", primary.name);
+  set("power", a.power);
+  el("also").hidden = !alternatives.length;
+  set("also", "Also takes " + alternatives.map(filmName).join(" and "));
+  set("tip", a.tip);
+  set("size", primary.size.join(" × ") + " mm image");
+  set("frames", primary.shots + " shots per pack");
+  makePhoto("preview", primary, 1.4);
+  referenceLinks("proof", a, primary);
+  el("model-link").href = "#" + a.id;
+  set("first", fullName(a));
+  compareCards();
+}
+
+function search(force = false, typing = false) {
+  const rows = matches(ordered, val("search"), val("format"));
+  set("count", rows.length + (rows.length === 1 ? " match" : " matches"));
+  populate("model", rows, typing && val("search").trim() ? rows[0] : a);
+  const next = byId(rows, val("model"));
+  const chosen = next?.compatible.includes(val("format")) ? val("format") : undefined;
+  if (next && (force || next !== a || (chosen && val("stock") !== chosen))) {
+    chooseStock(next, "", chosen);
+  }
+  a = next;
+  showResult();
+}
+
+function pick(camera) {
+  a = camera;
+  el("format").value = "";
+  el("search").value = "";
+  search(true);
+}
+
+for (const key of Object.keys(films)) el("format").add(new Option(filmName(key), key));
+el("search").addEventListener("input", () => search(false, true));
+el("format").addEventListener("change", () => search());
+el("model").addEventListener("change", () => {
+  a = byId(cameras, val("model"));
+  chooseStock(a, "", val("format"));
+  showResult();
 });
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
+el("second").addEventListener("change", () => {
+  b = byId(cameras, val("second"));
+  chooseStock(b, "2");
+  compareCards();
 });
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
+for (const suffix of ["", "2"]) {
+  el("stock" + suffix).addEventListener("change", () => {
+    resetCosts(suffix);
+    showResult();
   });
+  for (const id of ["price", "miss"]) el(id + suffix).addEventListener("input", calculate);
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+el("restore").addEventListener("click", () => {
+  resetCosts("");
+  resetCosts("2");
+  calculate();
+});
+el("reset").addEventListener("click", () => {
+  el("format").value = "";
+  el("search").value = "";
+  search();
+  el("search").focus();
+});
+for (const button of document.querySelectorAll("[data-pick]")) {
+  button.addEventListener("click", () => pick(byId(cameras, button.dataset.pick)));
+}
+el("print").addEventListener("click", () => window.print());
+
+function openLink() {
+  const [primary, secondary] = stateFromHash(location.hash, cameras, settings);
+  b = secondary;
+  populate("second", ordered, b);
+  chooseStock(b, "2");
+  pick(primary);
+}
+
+window.addEventListener("hashchange", () => {
+  if (!byId(cameras, location.hash.slice(1).split("/")[0])) return;
+  const wanted = "#" + a?.id + (location.hash.includes("/") ? "/" + b.id : "");
+  if (wanted !== location.hash) openLink();
+  el(location.hash.includes("/") ? "cost" : "lookup").scrollIntoView();
+});
+const reviewed = new Intl.DateTimeFormat("en-CA", {
+  dateStyle: "long", timeZone: "UTC",
+}).format(new Date(settings.reviewed));
+set("reviewed", cameras.length + " entries · " + Object.keys(films).length + " film formats · Reviewed " + reviewed);
+openLink();
+el("lookup").hidden = false;
+el("boot").hidden = true;
+if (location.hash.includes("/") && byId(cameras, location.hash.slice(1).split("/")[0])) {
+  el("cost").scrollIntoView();
+}

@@ -1,16 +1,35 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "cameracabinet",
+  "title": "Camera Cabinet",
+  "description": "Find film and batteries for Polaroid and Fujifilm instax cameras. Compare image sizes and calculate the cost of each photo you keep.",
+  "category": "field-kit",
+  "tags": [
+    "photography",
+    "instant camera",
+    "Polaroid",
+    "instax",
+    "Fujifilm",
+    "film",
+    "battery",
+    "batteries",
+    "vintage",
+    "SX-70",
+    "600",
+    "cost per photo",
+    "used cameras",
+    "instant film",
+    "i-Type",
+    "SQUARE",
+    "WIDE",
+    "mini"
+  ],
+  "icon": "camera",
+  "url": "/cameracabinet/",
+  "source": "https://github.com/jsdyer/cameracabinet",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Manufacturer guides and manuals identify film and power requirements. Prices and missed shots come from you."
   }
 }

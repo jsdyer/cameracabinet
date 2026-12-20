@@ -63,6 +63,14 @@ function totals(suffix) {
     const control = el(prefix + suffix);
     control.setAttribute("aria-invalid", String(!control.validity.valid || !control.value));
   }
+  const strip = el("prints" + suffix);
+  strip.replaceChildren();
+  strip.hidden = !cost;
+  for (let i = 0; cost && i < shots; i++) {
+    const frame = document.createElement("span");
+    if (i >= cost.kept) frame.className = "missed";
+    strip.append(frame);
+  }
   if (!cost) {
     set("math" + suffix, "Enter $0–99,999.99 and 0–" + shots + " whole missed shots.");
     set("keeper" + suffix, "—");
@@ -76,7 +84,21 @@ function totals(suffix) {
 }
 
 function calculate() {
-  const comparison = compare(totals(""), totals("2"));
+  const left = totals("");
+  const right = totals("2");
+  const comparison = compare(left, right);
+  el("keeper-chart").hidden = !comparison;
+  if (comparison) {
+    const largest = Math.max(left.perKept, right.perKept);
+    for (const [id, camera, film, amount] of [
+      ["a", a, stock(""), left.perKept],
+      ["b", b, stock("2"), right.perKept],
+    ]) {
+      set("film-" + id, camera.name + " · " + film.name);
+      set("amount-" + id, money(amount));
+      el("bar-" + id).style.width = (largest ? 100 * amount / largest : 0) + "%";
+    }
+  }
   let text = "Keep at least one print on each side to compare costs.";
   if (comparison) {
     const model = comparison.cheaper === "a" ? a : b;
@@ -101,12 +123,18 @@ function compareCards() {
 }
 
 function showResult() {
+  const picker = el("model");
+  el("advance").hidden = picker.length < 2;
+  set("position", "Camera " + (picker.selectedIndex + 1) + " of " + picker.length);
   el("result").hidden = !a;
   el("empty").hidden = !!a;
   el("cost").hidden = !a;
   el("compare-anchor").hidden = !a;
   if (!a) return;
   const primary = stock("");
+  const total = matches(ordered, "", val("stock")).length;
+  set("compatible", "Browse " + total + (total === 1 ? " camera" : " cameras") + " for " + primary.name);
+  el("compatible").hidden = total < 2;
   const alternatives = a.compatible.filter(key => key !== val("stock"));
   set("name", fullName(a));
   set("film", primary.name);
@@ -146,6 +174,33 @@ function pick(camera) {
 for (const key of Object.keys(films)) el("format").add(new Option(filmName(key), key));
 el("search").addEventListener("input", () => search(false, true));
 el("format").addEventListener("change", () => search());
+// Stay within the current search and film filter. Keep an edited cartridge
+// price and missed-shot count while stepping between bodies on the same film.
+function move(step) {
+  const picker = el("model");
+  if (picker.length < 2) return;
+  const currentFilm = val("stock");
+  const price = val("price");
+  const misses = val("miss");
+  picker.selectedIndex = (picker.selectedIndex + step + picker.length) % picker.length;
+  a = byId(cameras, picker.value);
+  chooseStock(a, "", val("format") || currentFilm);
+  if (val("stock") === currentFilm) {
+    el("price").value = price;
+    el("miss").value = misses;
+  }
+  showResult();
+}
+
+el("earlier").addEventListener("click", () => move(-1));
+el("later").addEventListener("click", () => move(1));
+el("compatible").addEventListener("click", () => {
+  el("search").value = "";
+  el("format").value = val("stock");
+  search();
+  el("model").focus();
+});
+
 el("model").addEventListener("change", () => {
   a = byId(cameras, val("model"));
   chooseStock(a, "", val("format"));

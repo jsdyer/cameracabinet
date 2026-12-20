@@ -38,8 +38,21 @@ def test_camera(page, url, width):
     field("miss").fill("2")
     assert field("keeper").inner_text() == "$3.13"
     assert "8 of 10" in field("math").inner_text()
+    assert field("prints").locator(".missed").count() == 2
+    assert field("keeper-chart").is_visible() and field("amount-a").inner_text() == "$3.13"
+    field("compatible").click()
+    assert field("format").input_value() == "mini"
+    field("later").click()
+    assert field("model").input_value() != "mini-12"
+    assert field("film").inner_text() == "instax mini"
+    assert field("price").input_value() == "25" and field("miss").input_value() == "2"
+    field("earlier").click()
+    assert field("model").input_value() == "mini-12"
+    field("reset").click()
     field("miss").fill("10")
     assert "No prints" in field("unit").inner_text()
+    assert field("keeper-chart").is_hidden()
+    assert field("prints").locator(".missed").count() == 10
     field("miss").fill("11")
     assert "Check" in field("unit").inner_text()
     field("restore").click()

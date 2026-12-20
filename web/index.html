@@ -8,7 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/svg+xml" href="./camera.svg">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./roll.css">
+  <script type="module" src="./app.mjs?v=roll"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -46,6 +47,11 @@
         <label>Select the exact model
           <select id="model" aria-describedby="choose-note"></select>
         </label>
+        <div class="advance" id="advance" role="group" aria-label="Browse matching cameras">
+          <button id="earlier" type="button" aria-label="Previous camera">←</button>
+          <span id="position"></span>
+          <button id="later" type="button" aria-label="Next camera">→</button>
+        </div>
         <p id="choose-note">Check the full name and model suffix on the camera.</p>
         <div class="examples"><button id="reset">Clear filters</button><button data-pick="sx-70">SX-70</button><button data-pick="mini-12">Mini 12</button><button data-pick="wide-400">WIDE 400</button></div>
       </div>
@@ -71,6 +77,10 @@
             </figure>
           </div>
           <p id="tip"></p>
+          <div class="actions">
+            <button id="compatible" type="button"></button>
+            <a href="#cost">Compare costs ↓</a>
+          </div>
           <div class="evidence" id="proof"></div>
         </div>
       </div>
@@ -90,6 +100,7 @@
             <label>Price ($)<input id="price" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" autocomplete="off"></label>
             <label>Missed shots<input id="miss" type="number" inputmode="numeric" min="0" step="1" autocomplete="off"></label>
           </div>
+          <div class="film-strip" id="prints" aria-hidden="true"></div>
           <p id="math"></p>
           <div class="total" role="status"><strong id="keeper"></strong><span id="unit"></span></div>
         </div>
@@ -100,6 +111,7 @@
             <label>Price ($)<input id="price2" type="number" inputmode="decimal" min="0" max="99999.99" step=".01" autocomplete="off"></label>
             <label>Missed shots<input id="miss2" type="number" inputmode="numeric" min="0" step="1" autocomplete="off"></label>
           </div>
+          <div class="film-strip" id="prints2" aria-hidden="true"></div>
           <p id="math2"></p>
           <div class="total" role="status"><strong id="keeper2"></strong><span id="unit2"></span></div>
         </div>
@@ -107,6 +119,12 @@
       <div class="comparison">
         <div>
           <h3 id="saving" role="status"></h3>
+          <div id="keeper-chart" hidden>
+            <div class="cost-line"><span id="film-a"></span><strong id="amount-a"></strong></div>
+            <div class="track" aria-hidden="true"><div id="bar-a"></div></div>
+            <div class="cost-line"><span id="film-b"></span><strong id="amount-b"></strong></div>
+            <div class="track" aria-hidden="true"><div id="bar-b"></div></div>
+          </div>
           <p id="compare-power"></p>
           <div class="evidence" id="proof2"></div>
         </div>
@@ -115,7 +133,7 @@
           <div><div class="photo" id="picture2" aria-hidden="true"></div><span id="caption2"></span></div>
         </div>
       </div>
-      <p class="small">One cartridge price divided by the number of photos kept. Missed shots are sheets you used but won’t keep. The comparison uses unrounded costs and excludes equipment and batteries. Changing the film or model resets that side’s example. The illustration compares approximate image areas at a common scale, without the borders.</p>
+      <p class="small">One cartridge price divided by the number of photos kept. Missed shots are sheets you used but won’t keep. The comparison uses unrounded costs and excludes equipment and batteries. Changing film or selecting a different model resets that side’s example. The arrows keep your entries when the film stays the same. The illustration compares approximate image areas at a common scale, without the borders.</p>
       <div class="controls">
         <button id="restore">Reset prices and misses</button><a id="pair-link" href="#cost">Link to these cameras</a><button id="print">Print buying sheet</button>
       </div>

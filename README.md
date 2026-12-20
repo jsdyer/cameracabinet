@@ -60,3 +60,7 @@ python3 tests/browser_smoke.py
 You can point CAMERA_CHROMIUM at an installed Chromium executable. Local previews may lack the shared navigation and aggregate visitor script served by the CoolCode hub. The build retains the shared navigation pass and app search metadata. Source data and controls do not depend on that script.
 
 Use GitHub Actions as the Pages source. Commit source, tests and documentation, excluding dist and browser-checks. Push the tested commit to main to run the existing build and deploy workflow. A manual workflow run can republish the same source. Confirm the live model search and print comparison on desktop and mobile. Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for registration and guide changes. This curated reference has no scheduled workflow, watchdog task or freshness probe.
+
+### Browsing by cartridge
+
+Choose **Browse** on a model to find other listed cameras that accept the selected film. The arrows step through the filtered list and retain price and missed shots on the same film. Switching stock resets that side’s example. The small prints show shots kept and missed, and the two bars compare unrounded costs per keeper on a common scale. No prices or search terms are stored or included in camera links.

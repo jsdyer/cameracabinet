@@ -97,7 +97,13 @@
   #trip .trip-tools button,#trip .trip-tools a{font-size:.82rem}
 }
 @media(max-width:365px){
-  .top nav{gap:.4rem .65rem}
+  .top nav{gap:.4rem .4rem}
+  .top{padding-block:.45rem;gap:.27rem}
+  #find-heading{font-size:1.15rem}
+  .finder .head-row{gap:.3rem}
+  .mast .intro{font-size:.87rem}
+  .postcard{padding-block:.53rem .32rem}
+  .trip-controls{padding-block:.63rem .29rem}
   .top nav a{font-size:.78rem}
   #trip .trip-tools button,#trip .trip-tools a{font-size:.78rem}
   .trip-tools{gap:0 .61rem}

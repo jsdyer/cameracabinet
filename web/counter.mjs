@@ -44,8 +44,8 @@ export function startTrip({price, apply}) {
     el("evidence").textContent = done ? "Check film compatibility" : "Why the counter reads 2";
     el("counter-copy").textContent = result ? "Copy answer" : "Copy game";
     if (shoot) {
-      heading.textContent = "Would you trust this counter?";
-      el("trip-prompt").textContent = "Take " + film.shots + " virtual photos across Canada with a fresh pack of modern 600 film. Watch the dial.";
+      heading.textContent = "Can you trust the dial?";
+      el("trip-prompt").textContent = "Take " + film.shots + " shots across Canada on a fresh pack of modern 600 film.";
     } else if (guess) {
       heading.textContent = "How many shots are left?";
       el("trip-prompt").textContent = "You took " + state.taken + " photos. The counter started at " + trip.dial + " and now reads " + state.mark + ".";

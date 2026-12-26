@@ -5,15 +5,21 @@
 Read the marking on an instant camera before buying supplies. Search by model name or number, select a film you already have to see compatible cameras, or put two models side by side. Print the results and a used-camera buying checklist on one sheet.
 
 <!-- coolcode:guide -->
-The Polaroid Sun 660 draws power from its film pack and the instax mini 12 takes two AA alkaline batteries. At $24 for eight shots with one missed, each of the seven photos you keep costs $3.43.
+Take eight virtual photos with a Polaroid Sun 660 and guess how many shots remain. Choose the cartridge that powers the camera. Drop one print from a $24 pack to see the cost rise from $3 to $3.43 per keeper.
 <!-- /coolcode:guide -->
 
-## How to use it
+## Take the coast-to-coast challenge
+
+[Play with a vintage counter](https://coolcode.ca/cameracabinet/#counter=play) using **Take a photo** or press Enter on the shutter for each exposure. Choose **Jump to 8** for a shortcut. The [answer](https://coolcode.ca/cameracabinet/#counter=answer) explains the mismatch between an older ten-shot dial and a modern pack. **Pick a new pack** tests which cartridge supplies both the battery and the right film speed.
+
+Tap any print after the reveal to drop or restore it. **Edit costs** copies the Sun 660 and your missed shots into the first side of the calculator, leaving the second camera alone. Changing the Sun 660 pack price there also reprices the trip. These original illustrations require no camera access. Game links open a fresh pack or the answer without sharing your selections or prices.
+
+## How to use the finder
 
 1. Match the whole name, including any number or suffix. Results include aliases and ignore spaces, punctuation and capitalization. The first match is a suggestion. Verify the model on the camera.
 2. Check the required film, power source and manufacturer links. The film filter lists direct fits, including alternatives such as SX-70 film on a [Polaroid I-2](https://coolcode.ca/cameracabinet/#i-2). Set the I-2 film type before loading. A modified camera can have different requirements.
 3. In **Cost per keeper**, choose a second model and enter your own single-cartridge prices in CAD. For cameras accepting multiple films, select the actual stock. Changing a model or stock restores example values for that side.
-4. Inspect the printed comparison with the seller. The links in the tool include only model IDs. For example, [compare a mini 99 with an SQ6](https://coolcode.ca/cameracabinet/#mini-99/sq-6). A link opens the standard example for those cameras. Use print or save as PDF to keep a particular set of prices.
+4. Inspect the printed comparison with the seller. Camera comparison links include only model IDs. For example, [compare a mini 99 with an SQ6](https://coolcode.ca/cameracabinet/#mini-99/sq-6). A link opens the standard example for those cameras. Use print or save as PDF to keep a particular set of prices.
 
 The comparison uses an illustrative price per cartridge. Divide that price by the number of sheets for the cost per shot, or by sheets minus missed shots for the cost per kept photo. A missed shot uses film. If you keep no prints, the per-keeper cost is undefined. The difference is calculated before rounding to cents and may differ by a cent from subtracting the displayed values. The tool excludes the camera, power and other expenses. Prices can range from $0 to $99,999.99 with cent precision. Set the price to zero for a free cartridge.
 
@@ -37,6 +43,8 @@ Edit [web/catalogue.mjs](web/catalogue.mjs) directly. For a new model, first add
 ~~~
 
 A new film under **films** needs a name, image size as width and height in millimetres, shots per cartridge, an editable example price in CAD and evidence keys. The search, selectors, count, cost and comparison chart read these values directly. Keep existing IDs stable so shared links keep working. Change the default camera IDs or example missed count under **settings**. Update **settings.reviewed** after checking all manufacturer links and specifications, then update the coverage statement and guide above if needed. Check example shortcuts in [web/index.html](web/index.html) if a model is removed.
+
+The **trip** entry in the catalogue pairs the Sun 660 with its ten-shot dial and film key. Set the cartridge choices in **options** and add a manufacturer-backed explanation for each in **notes**. For a new scene, add a 100 × 100 symbol in [web/road-trip.svg](web/road-trip.svg) and put its ID and short caption in **stops**. The game reads pack capacity from **films** and uses the first matching number of scenes. Keep at least that many scenes available. Check the prompt, answers, source links and tests when changing the camera or film.
 
 ## Test, preview and publish
 

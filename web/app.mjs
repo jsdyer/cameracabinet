@@ -1,4 +1,5 @@
-import { cameras, films, settings, sources } from "./catalogue.mjs";
+import { startTrip } from "./counter.mjs";
+import { cameras, films, settings, sources, trip } from "./catalogue.mjs?v=coast";
 import { byId, compare, matches, money, pricing, stateFromHash } from "./model.mjs";
 
 const el = id => document.getElementById(id);
@@ -8,6 +9,7 @@ const fullName = camera => camera.brand + " " + camera.name;
 const filmName = key => films[key].name;
 const ordered = [...cameras].sort((a, b) => fullName(a).localeCompare(fullName(b), "en", {numeric:true}));
 const stock = suffix => films[val("stock" + suffix)];
+let refreshTrip;
 let [a, b] = stateFromHash(location.hash, cameras, settings);
 
 function populate(id, rows, chosen) {
@@ -108,6 +110,7 @@ function calculate() {
       : "These costs are within half a cent per keeper.";
   }
   set("saving", text);
+  refreshTrip?.();
 }
 
 function compareCards() {
@@ -130,7 +133,7 @@ function showResult() {
   el("empty").hidden = !!a;
   el("cost").hidden = !a;
   el("compare-anchor").hidden = !a;
-  if (!a) return;
+  if (!a) return refreshTrip?.();
   const primary = stock("");
   const total = matches(ordered, "", val("stock")).length;
   set("compatible", "Browse " + total + (total === 1 ? " camera" : " cameras") + " for " + primary.name);
@@ -258,3 +261,14 @@ el("boot").hidden = true;
 if (location.hash.includes("/") && byId(cameras, location.hash.slice(1).split("/")[0])) {
   el("cost").scrollIntoView();
 }
+
+// The game only changes the comparison when the visitor selects Edit costs.
+refreshTrip = startTrip({
+  price: () => a?.id === trip.camera ? val("price") : String(films[trip.film].price),
+  apply(camera, price, misses) {
+    pick(camera);
+    el("price").value = price;
+    el("miss").value = misses;
+    calculate();
+  }
+});

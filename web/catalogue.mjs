@@ -130,3 +130,22 @@ export const cameras = [
   { ...wide, id: "wide-300", name: "instax WIDE 300", refs: ["wide300"] },
   { ...wide, id: "wide-400", name: "instax WIDE 400", refs: ["wide400"] },
 ];
+
+// One example of a vintage body with an original ten-shot counter.
+export const trip = {
+  camera: "sun-660",
+  dial: 10,
+  film: "p600",
+  options: ["itype", "p600", "sx70"],
+  notes: {
+    itype: "An i-Type pack has no battery. The Sun 660 needs the battery in its 600 pack to power the shutter and motor.",
+    p600: "The 600 pack supplies both the battery and the correct film speed. An i-Type pack has no battery.",
+    sx70: "SX-70 packs have a battery but use slower film. The Sun 660 is calibrated for the faster 600 film."
+  },
+  stops: [
+    ["coast", "Orca coast"], ["peaks", "Rockies"],
+    ["prairie", "Prairies"], ["loon", "Lake loon"],
+    ["city", "Toronto"], ["stairs", "Montréal"],
+    ["shore", "Red shore"], ["light", "Atlantic"]
+  ],
+};

@@ -90,6 +90,60 @@ def test_camera(page, url, width):
     assert field("buying").is_visible() and field("lookup").is_visible()
     assert field("search").is_hidden()
     page.emulate_media(media="screen")
+    assert field("trip").is_hidden()
+    page.goto(url + "#counter=play")
+    field("shutter").wait_for()
+    assert field("wheel").text_content() == "10"
+    field("shutter").focus()
+    for i in range(8):
+        page.keyboard.press("Enter")
+        assert field("wheel").text_content() == str(9 - i)
+        assert field("snap-row").locator(".exposed").count() == i + 1
+    assert field("shutter").is_hidden() and field("guess").is_visible()
+    assert page.evaluate("document.activeElement.id") == "trip-title"
+    page.keyboard.press("Tab")
+    page.keyboard.press("Enter")
+    assert "Correct! 0 shots left" in field("trip-title").inner_text()
+    assert page.url == url + "#counter=answer"
+    assert field("trip-price").inner_text().endswith("$3.00 each")
+    assert "115012554988" in field("evidence").get_attribute("href")
+    prints = field("snap-row").locator("button")
+    prints.first.click()
+    assert prints.first.get_attribute("aria-pressed") == "false"
+    assert "$3.43 each" in field("trip-price").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    field("to-price").click()
+    assert field("model").input_value() == "sun-660"
+    assert field("second").input_value() == "sq-6"
+    assert field("miss").input_value() == "1"
+    assert field("keeper").inner_text() == "$3.43"
+    field("price").fill("14")
+    assert "$2.00 each" in field("trip-price").inner_text()
+    field("load-pack").click()
+    field("packs").locator("button").nth(1).click()
+    assert "Correct!" in field("remaining").inner_text()
+    assert "115012394347" in field("evidence").get_attribute("href")
+    field("load-pack").click()
+    assert field("wheel").text_content() == "10" and field("replay").is_hidden()
+    page.emulate_media(reduced_motion="reduce")
+    field("fast").click()
+    assert field("souvenir").evaluate("el => getComputedStyle(el).animationName") == "none"
+    field("two").click()
+    assert field("remaining").inner_text() == "You picked 2."
+    assert "8 kept" in field("trip-price").inner_text()
+    field("load-pack").click()
+    field("packs").locator("button").first.click()
+    assert "no battery" in field("reason").inner_text()
+    page.goto(url + "#counter=answer")
+    field("after").wait_for()
+    assert field("trip-title").inner_text() == "0 shots left"
+    for print_button in prints.all():
+        print_button.click()
+    assert "No keepers" in field("trip-price").inner_text()
+    assert "14" not in page.url.split("#")[-1]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.emulate_media(reduced_motion="no-preference")
+    page.goto("about:blank")
 
 
 def main():

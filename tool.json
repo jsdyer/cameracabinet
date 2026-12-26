@@ -1,7 +1,7 @@
 {
   "id": "cameracabinet",
   "title": "Camera Cabinet",
-  "description": "Find film and batteries for Polaroid and Fujifilm instax cameras. Compare image sizes and calculate the cost of each photo you keep.",
+  "description": "Try a vintage shutter, find Polaroid or instax film and batteries, or price your prints.",
   "category": "field-kit",
   "tags": [
     "photography",
@@ -21,7 +21,11 @@
     "i-Type",
     "SQUARE",
     "WIDE",
-    "mini"
+    "mini",
+    "counter game",
+    "Sun 660",
+    "photo road trip",
+    "film counter"
   ],
   "icon": "camera",
   "url": "/cameracabinet/",
